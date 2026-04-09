@@ -6,8 +6,8 @@ A Blinkit-inspired design system guide built with React, Vite, and Storybook. Th
 
 - GitHub repo: https://github.com/Rimadebnath/RiimadebnathStorybook
 - GitHub Pages: https://rimadebnath.github.io/RiimadebnathStorybook/
-- Vercel preview: added after the first Vercel deployment
-- Chromatic: added after the first Chromatic publish
+- Vercel production: https://riimadebnath-storybook.vercel.app
+- Chromatic: workflow is configured and will publish after `CHROMATIC_PROJECT_TOKEN` is added
 
 ## What Is Included
 
@@ -58,7 +58,15 @@ After that, every push and pull request can publish Storybook to Chromatic.
 
 ## Vercel
 
-You can deploy this repo as a static Storybook site on Vercel. The repository includes `vercel.json` so Vercel can build the Storybook output from source.
+This repo is already linked to Vercel and deployed from source.
+
+Production URL:
+
+```text
+https://riimadebnath-storybook.vercel.app
+```
+
+The repository includes `vercel.json` so Vercel can build the Storybook output from source.
 
 ## Notes
 
