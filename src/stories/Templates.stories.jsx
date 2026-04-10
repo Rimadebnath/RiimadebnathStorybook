@@ -1,8 +1,8 @@
-import { TemplatePage } from './GuidePages';
+import { PatternsPage } from './DocsPages';
 
 export default {
-  title: 'Templates/Home Journey',
-  component: TemplatePage,
+  title: 'Patterns/Homepage',
+  component: PatternsPage,
   tags: ['autodocs'],
   parameters: {
     controls: { disable: true },
@@ -10,5 +10,5 @@ export default {
 };
 
 export const BlinkitInspiredHome = {
-  render: () => <TemplatePage />,
+  render: () => <PatternsPage />,
 };

@@ -3,7 +3,7 @@ import { GroceryCard } from '../components/GroceryCard';
 import { PromoBanner } from '../components/PromoBanner';
 
 export default {
-  title: 'Components/Core',
+  title: 'Components/Commerce',
   tags: ['autodocs'],
 };
 

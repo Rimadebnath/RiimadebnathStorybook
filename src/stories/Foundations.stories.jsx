@@ -1,7 +1,7 @@
-import { FoundationsPage } from './GuidePages';
+import { FoundationsPage } from './DocsPages';
 
 export default {
-  title: 'Foundations/Tokens',
+  title: 'Foundations/Brand',
   component: FoundationsPage,
   tags: ['autodocs'],
   parameters: {

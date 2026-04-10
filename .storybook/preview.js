@@ -8,15 +8,15 @@ const preview = {
     },
     options: {
       storySort: {
-        order: ['Guide', 'Foundations', 'Components', 'Templates'],
+        order: ['Getting Started', 'Foundations', 'Components', 'Patterns'],
       },
     },
     backgrounds: {
       default: 'canvas',
       values: [
-        { name: 'canvas', value: '#f7f4ea' },
+        { name: 'canvas', value: '#f3f5f7' },
         { name: 'night', value: '#1f2328' },
-        { name: 'paper', value: '#fffdf8' },
+        { name: 'paper', value: '#ffffff' },
       ],
     },
   },

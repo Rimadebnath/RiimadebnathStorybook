@@ -1,13 +1,14 @@
 import {
   ComponentsPage,
   FoundationsPage,
-  OverviewPage,
-  TemplatePage,
-} from './GuidePages';
+  IntroPage,
+  PatternsPage,
+  PrinciplesPage,
+} from './DocsPages';
 
 const meta = {
-  title: 'Guide/Overview',
-  component: OverviewPage,
+  title: 'Getting Started/Intro',
+  component: IntroPage,
   tags: ['autodocs'],
   parameters: {
     controls: { disable: true },
@@ -17,7 +18,12 @@ const meta = {
 export default meta;
 
 export const Introduction = {
-  render: () => <OverviewPage />,
+  render: () => <IntroPage />,
+};
+
+export const Principles = {
+  name: 'Principles',
+  render: () => <PrinciplesPage />,
 };
 
 export const Foundations = {
@@ -26,11 +32,11 @@ export const Foundations = {
 };
 
 export const Components = {
-  name: 'Components Snapshot',
+  name: 'Commerce Components Snapshot',
   render: () => <ComponentsPage />,
 };
 
-export const Template = {
-  name: 'Template Snapshot',
-  render: () => <TemplatePage />,
+export const Patterns = {
+  name: 'Homepage Pattern Snapshot',
+  render: () => <PatternsPage />,
 };

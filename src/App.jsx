@@ -1,5 +1,5 @@
-import { OverviewPage } from './stories/GuidePages';
+import { IntroPage } from './stories/DocsPages';
 
 export default function App() {
-  return <OverviewPage />;
+  return <IntroPage />;
 }

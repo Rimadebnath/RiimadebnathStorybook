@@ -4,16 +4,17 @@
   --color-sun: #f4cf39;
   --color-leaf: #2f9e44;
   --color-ink: #202227;
-  --color-ink-soft: #58616c;
-  --color-canvas: #f7f4ea;
-  --color-card: #fffdf8;
-  --color-line: #e6ddc9;
-  --color-tomato: #eb5757;
-  --shadow-soft: 0 18px 40px rgba(32, 34, 39, 0.08);
-  --radius-xl: 32px;
-  --radius-lg: 24px;
-  --radius-md: 18px;
-  --radius-sm: 14px;
+  --color-ink-soft: #5f6b76;
+  --color-canvas: #f3f5f7;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f8fafb;
+  --color-line: #d8dee4;
+  --color-alert: #eb5757;
+  --shadow-soft: 0 12px 28px rgba(24, 39, 56, 0.08);
+  --radius-xl: 28px;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
 }
 
 * {
@@ -29,8 +30,8 @@ body,
 
 body {
   background:
-    radial-gradient(circle at top left, rgba(244, 207, 57, 0.35), transparent 28%),
-    linear-gradient(180deg, #fffdf8 0%, var(--color-canvas) 100%);
+    radial-gradient(circle at top left, rgba(244, 207, 57, 0.14), transparent 24%),
+    linear-gradient(180deg, #ffffff 0%, var(--color-canvas) 100%);
   color: var(--color-ink);
   font-family: var(--font-body);
 }
@@ -44,7 +45,7 @@ select {
 
 .guide-shell {
   display: grid;
-  grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+  grid-template-columns: minmax(250px, 300px) minmax(0, 1fr);
   gap: 24px;
   min-height: 100vh;
   padding: 24px;
@@ -52,17 +53,15 @@ select {
 
 .guide-sidebar {
   position: sticky;
-  top: 0;
+  top: 20px;
   align-self: start;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding: 28px;
-  background: rgba(255, 253, 248, 0.88);
-  border: 1px solid rgba(230, 221, 201, 0.85);
+  display: grid;
+  gap: 18px;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-soft);
-  backdrop-filter: blur(14px);
 }
 
 .guide-brand__badge,
@@ -84,7 +83,7 @@ select {
   padding: 0.45rem 0.75rem;
   border-radius: 999px;
   background: rgba(244, 207, 57, 0.24);
-  color: #8a6d00;
+  color: #856700;
 }
 
 .guide-brand h2,
@@ -99,9 +98,9 @@ select {
 }
 
 .guide-brand h2 {
-  margin-top: 12px;
-  font-size: 2rem;
-  line-height: 1.05;
+  margin-top: 10px;
+  font-size: 1.8rem;
+  line-height: 1.1;
 }
 
 .guide-brand p,
@@ -114,36 +113,38 @@ select {
 .metric-tile span {
   margin: 0;
   color: var(--color-ink-soft);
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .guide-content {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: 20px;
 }
 
 .guide-hero {
-  padding: 36px;
+  padding: 32px;
+  border: 1px solid rgba(244, 207, 57, 0.42);
   border-radius: var(--radius-xl);
-  background: linear-gradient(135deg, rgba(244, 207, 57, 0.88), rgba(255, 253, 248, 0.94));
+  background:
+    linear-gradient(135deg, rgba(244, 207, 57, 0.25), rgba(255, 255, 255, 0.98)),
+    var(--color-surface);
   box-shadow: var(--shadow-soft);
 }
 
 .guide-hero h1 {
-  margin: 10px 0 12px;
+  margin: 8px 0 10px;
   max-width: 14ch;
-  font-size: clamp(2.4rem, 5vw, 4.5rem);
-  line-height: 0.95;
+  font-size: clamp(2.3rem, 4vw, 4rem);
+  line-height: 0.96;
 }
 
 .guide-body,
-.stack-list,
+.guide-grid,
 .feature-grid,
 .token-grid,
-.guide-grid,
 .category-grid,
-.product-grid {
+.product-grid,
+.doc-columns {
   display: grid;
   gap: 18px;
 }
@@ -159,8 +160,12 @@ select {
 .guide-grid--three,
 .token-grid,
 .feature-grid,
-.category-grid {
+.doc-columns {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.category-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .product-grid {
@@ -168,9 +173,9 @@ select {
 }
 
 .section-card {
-  padding: 28px;
-  background: rgba(255, 253, 248, 0.92);
-  border: 1px solid rgba(230, 221, 201, 0.85);
+  padding: 26px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-soft);
 }
@@ -182,7 +187,7 @@ select {
 }
 
 .section-card__header h2 {
-  font-size: 1.85rem;
+  font-size: 1.8rem;
 }
 
 .feature-callout,
@@ -192,23 +197,62 @@ select {
 .grocery-card {
   padding: 20px;
   border-radius: var(--radius-lg);
-  background: var(--color-card);
+  background: var(--color-surface);
   border: 1px solid var(--color-line);
 }
 
 .feature-callout {
-  background: linear-gradient(180deg, rgba(255, 253, 248, 1), rgba(247, 244, 234, 0.9));
+  background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-surface-soft) 100%);
 }
 
 .feature-callout--accent {
-  background: linear-gradient(180deg, rgba(244, 207, 57, 0.22), rgba(255, 253, 248, 1));
+  border-color: rgba(244, 207, 57, 0.52);
+  background: linear-gradient(180deg, rgba(244, 207, 57, 0.12), var(--color-surface) 100%);
+}
+
+.metric-tile strong {
+  display: block;
+  margin: 6px 0;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+}
+
+.doc-table {
+  display: grid;
+  gap: 0;
+  margin-top: 20px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.doc-table__row {
+  display: grid;
+  grid-template-columns: minmax(140px, 220px) minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px 18px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.doc-table__row:last-child {
+  border-bottom: none;
+}
+
+.doc-table__row strong {
+  font-size: 0.92rem;
+}
+
+.doc-table__row span {
+  color: var(--color-ink-soft);
+  line-height: 1.6;
 }
 
 .token-swatch__color {
   width: 100%;
   height: 84px;
-  border-radius: var(--radius-md);
   margin-bottom: 14px;
+  border-radius: var(--radius-md);
 }
 
 .token-swatch__meta {
@@ -226,39 +270,42 @@ select {
 
 .category-tile {
   display: grid;
-  gap: 16px;
-  min-height: 180px;
+  gap: 14px;
+  min-height: 176px;
 }
 
 .category-tile__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 18px;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
   background: rgba(47, 158, 68, 0.12);
-  font-size: 1.8rem;
+  color: var(--color-leaf);
+  font-size: 1.15rem;
+  font-weight: 800;
 }
 
 .category-tile--sun {
-  background: linear-gradient(180deg, rgba(244, 207, 57, 0.2), #fffdf8);
+  background: linear-gradient(180deg, rgba(244, 207, 57, 0.18), var(--color-surface) 100%);
 }
 
 .category-tile--tomato {
-  background: linear-gradient(180deg, rgba(235, 87, 87, 0.14), #fffdf8);
+  background: linear-gradient(180deg, rgba(235, 87, 87, 0.12), var(--color-surface) 100%);
 }
 
 .promo-banner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 160px;
+  grid-template-columns: minmax(0, 1fr) 140px;
   gap: 16px;
   align-items: center;
-  padding: 28px;
+  padding: 26px;
+  border: 1px solid rgba(244, 207, 57, 0.45);
   border-radius: var(--radius-xl);
   background:
-    radial-gradient(circle at top right, rgba(47, 158, 68, 0.3), transparent 30%),
-    linear-gradient(135deg, rgba(244, 207, 57, 0.95), rgba(255, 248, 212, 1));
+    radial-gradient(circle at top right, rgba(47, 158, 68, 0.24), transparent 32%),
+    linear-gradient(135deg, rgba(244, 207, 57, 0.82), rgba(255, 253, 242, 1));
   box-shadow: var(--shadow-soft);
 }
 
@@ -269,23 +316,23 @@ select {
 }
 
 .promo-banner__pulse div {
-  width: 22px;
+  width: 18px;
   border-radius: 999px;
-  background: rgba(32, 34, 39, 0.14);
+  background: rgba(32, 34, 39, 0.16);
   animation: pulse 1.8s ease-in-out infinite;
 }
 
 .promo-banner__pulse div:nth-child(1) {
-  height: 58px;
+  height: 50px;
 }
 
 .promo-banner__pulse div:nth-child(2) {
-  height: 84px;
+  height: 72px;
   animation-delay: 0.15s;
 }
 
 .promo-banner__pulse div:nth-child(3) {
-  height: 46px;
+  height: 42px;
   animation-delay: 0.3s;
 }
 
@@ -295,17 +342,17 @@ select {
 }
 
 .grocery-card__visual {
-  min-height: 132px;
+  min-height: 126px;
   padding: 14px;
   border-radius: var(--radius-md);
   background:
-    radial-gradient(circle at top left, rgba(244, 207, 57, 0.52), transparent 45%),
-    linear-gradient(180deg, rgba(247, 244, 234, 1), rgba(255, 255, 255, 1));
+    radial-gradient(circle at top left, rgba(244, 207, 57, 0.45), transparent 45%),
+    linear-gradient(180deg, #f8fafb, #ffffff);
 }
 
 .grocery-card__visual span {
   display: inline-flex;
-  padding: 0.4rem 0.65rem;
+  padding: 0.38rem 0.62rem;
   border-radius: 999px;
   background: white;
   color: var(--color-leaf);
@@ -328,7 +375,7 @@ select {
 
 .grocery-card__footer strong {
   display: block;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
 }
 
 .grocery-card__footer span {
@@ -337,20 +384,13 @@ select {
 }
 
 .grocery-card button {
-  padding: 0.8rem 1rem;
+  padding: 0.78rem 1rem;
   border: none;
   border-radius: 14px;
   background: var(--color-leaf);
   color: white;
   font-weight: 800;
-  letter-spacing: 0.06em;
-}
-
-.metric-tile strong {
-  display: block;
-  margin: 6px 0;
-  font-family: var(--font-display);
-  font-size: 2rem;
+  letter-spacing: 0.04em;
 }
 
 .sidebar-list {
@@ -363,16 +403,16 @@ select {
 
 .sidebar-list li,
 .template-strip span {
-  padding: 0.8rem 1rem;
-  background: rgba(247, 244, 234, 0.92);
-  border-radius: 14px;
+  padding: 0.82rem 1rem;
   border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background: var(--color-surface-soft);
 }
 
 .template-strip {
   display: flex;
-  gap: 12px;
   flex-wrap: wrap;
+  gap: 12px;
 }
 
 .story-pad {
@@ -392,26 +432,28 @@ select {
   }
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1180px) {
   .guide-shell {
     grid-template-columns: 1fr;
   }
 
   .guide-sidebar {
     position: relative;
+    top: 0;
   }
 
   .guide-grid--metrics,
   .guide-grid--three,
   .token-grid,
   .feature-grid,
+  .doc-columns,
   .category-grid,
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 760px) {
   .guide-shell,
   .story-pad {
     padding: 16px;
@@ -428,14 +470,16 @@ select {
   .guide-grid--three,
   .token-grid,
   .feature-grid,
+  .doc-columns,
   .category-grid,
   .product-grid,
-  .promo-banner {
+  .promo-banner,
+  .doc-table__row {
     grid-template-columns: 1fr;
   }
 
   .guide-hero h1 {
     max-width: none;
-    font-size: 2.5rem;
+    font-size: 2.4rem;
   }
 }
